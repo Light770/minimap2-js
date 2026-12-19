@@ -1,6 +1,6 @@
 {
   "name": "minimap2-js",
-  "version": "2.31.2",
+  "version": "2.31.3",
   "description": "Hybrid Native N-API + WebAssembly JavaScript/TypeScript bindings for minimap2",
   "author": "Elie Annestay <https://annestay.com>",
   "license": "MIT",
