@@ -5,6 +5,8 @@
 
 Versatile, zero-compile JavaScript & TypeScript bindings for **minimap2 (v2.31-r1302)** combining a **Native Node-API (N-API)** addon and a **WebAssembly (WASM + Web Worker)** engine with automatic smart switching.
 
+![minimap2-js — Native Node-API and SIMD WebAssembly architecture](https://raw.githubusercontent.com/Light770/minimap2-js/main/assets/architecture.png)
+
 - **Works everywhere:** Runs at native C speed with 64-bit memory & multi-threading in Node.js, and falls back seamlessly to SIMD-accelerated WebAssembly (`-msimd128`) in browsers, Web Workers, and platforms without a native binary.
 - **Small sequences to human genomes:** Align short oligos/amplicons in memory, stream `.fq.gz` files, or map against multi-GB `.mmi` indexes and multi-part `--split-prefix` references.
 - **Full minimap2 feature set:** All 21 preset names & aliases (`map-ont`, `lr:hq`, `map-pb`, `map-hifi`, `sr`, `splice`, `splice:hq`, `splice:sr`, `asm5`/`10`/`20`, `ava-ont`/`pb`), paired-end FR mapping, `cs`/`ds`/`MD` tags, `--eqx`, BED12 junctions, 2-pass `splice:sr`, and CLI flag translation (`fromCliFlags()`).
