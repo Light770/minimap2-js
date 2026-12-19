@@ -1,0 +1,3 @@
+[submodule "vendor/minimap2"]
+	path = vendor/minimap2
+	url = https://github.com/lh3/minimap2.git

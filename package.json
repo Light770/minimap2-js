@@ -1,0 +1,94 @@
+{
+  "name": "minimap2-js",
+  "version": "2.31.2",
+  "description": "Hybrid Native N-API + WebAssembly JavaScript/TypeScript bindings for minimap2",
+  "author": "Elie Annestay <https://annestay.com>",
+  "license": "MIT",
+  "homepage": "https://github.com/Light770/minimap2-js#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Light770/minimap2-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Light770/minimap2-js/issues"
+  },
+  "gypfile": false,
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "browser": {
+        "types": "./dist/esm/browser.d.ts",
+        "import": "./dist/esm/browser.js"
+      },
+      "worker": {
+        "types": "./dist/esm/browser.d.ts",
+        "import": "./dist/esm/browser.js"
+      },
+      "edge-light": {
+        "types": "./dist/esm/browser.d.ts",
+        "import": "./dist/esm/browser.js"
+      },
+      "node": {
+        "types": "./dist/esm/index.d.ts",
+        "import": "./dist/esm/index.js",
+        "require": "./dist/cjs/index.js"
+      },
+      "default": {
+        "types": "./dist/esm/index.d.ts",
+        "import": "./dist/esm/index.js",
+        "require": "./dist/cjs/index.js"
+      }
+    },
+    "./browser": {
+      "types": "./dist/esm/browser.d.ts",
+      "import": "./dist/esm/browser.js"
+    },
+    "./wasm": {
+      "types": "./dist/esm/backend/wasm.d.ts",
+      "import": "./dist/esm/backend/wasm.js",
+      "require": "./dist/cjs/backend/wasm.js"
+    }
+  },
+  "files": [
+    "dist/esm/",
+    "dist/cjs/",
+    "dist/wasm/",
+    "prebuilds/",
+    "docs/",
+    "skills/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:ts": "node ./node_modules/typescript/bin/tsc -p tsconfig.json && node scripts/build-cjs.mjs && node ./node_modules/typescript/bin/tsc -p tsconfig.test.json",
+    "build:native": "node scripts/build-native.mjs",
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "build": "npm run build:ts && npm run build:native && npm run build:wasm",
+    "test:unit": "node --test dist/test/options.test.js dist/test/fastx.test.js",
+    "test:parity": "node --test dist/test/bridge-parity.test.js dist/test/workflows.test.js dist/test/router.test.js",
+    "test": "node --test dist/test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "node-addon-api": "^8.3.0",
+    "node-gyp": "^11.0.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "minimap2",
+    "bioinformatics",
+    "genomics",
+    "alignment",
+    "dna",
+    "rna",
+    "wasm",
+    "webassembly",
+    "napi"
+  ]
+}

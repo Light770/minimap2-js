@@ -1,0 +1,10 @@
+node_modules/
+build/
+native/build/
+dist/
+prebuilds/
+*.tgz
+*.tmp
+*.mmi
+.DS_Store
+
